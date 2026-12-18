@@ -1,0 +1,15 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Build / Temporary
+build/
+dist/
+*.DS_Store
+tmp/
+.swiftpm/
+
+.venv-local/

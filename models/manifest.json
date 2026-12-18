@@ -1,0 +1,390 @@
+{
+  "format_version": "1.0",
+  "source": "macOS TextRecognition.framework (VNRecognizeTextRequestRevision3)",
+  "opset_version": 17,
+  "recommended_mobile_tier": "onnx_fp16",
+  "ultra_light_mobile_tier": "onnx_int8",
+  "preprocessing": {
+    "detector": {
+      "input_name": "img_input",
+      "dtype": "float32",
+      "color_order": "RGB",
+      "value_range": "[0.0, 255.0]",
+      "note": "ImageNet mean/std normalization is baked inside detector.onnx; pass raw float32 RGB [B, 3, H, W] where H, W are multiples of 32."
+    },
+    "recognizers": {
+      "input_name": "img_input",
+      "dtype": "float32",
+      "color_order": "Grayscale",
+      "height": 32,
+      "value_range": "[0.0, 1.0] (inverted: white background -> 0.0, dark text -> 1.0, zero right-padded)",
+      "width_multiple": 16
+    }
+  },
+  "script_channel_map": {
+    "0": "background",
+    "1": "unknown",
+    "2": "latin_cyrillic",
+    "3": "cj",
+    "4": "korean",
+    "5": "thai",
+    "6": "arabic",
+    "7": "devanagari",
+    "8": "symbols"
+  },
+  "models": {
+    "detector": {
+      "description": "CRAFT-v3 text detector + script & orientation heatmaps",
+      "core_mobile": true,
+      "kind": "mil_td",
+      "vocab": null,
+      "input_names": [
+        "img_input"
+      ],
+      "output_names": [
+        "link_score_horizontal",
+        "link_score_vertical",
+        "orientation_score",
+        "region_score",
+        "script_feature",
+        "table_score",
+        "text_type_score"
+      ],
+      "verification": {
+        "fp32_vs_pytorch_max_abs_diff": 1.5e-05,
+        "fp16_vs_fp32_max_abs_diff": 0.020637,
+        "int8_vs_fp32_cosine_similarity": 0.811173
+      },
+      "tiers": {
+        "onnx_fp32": {
+          "path": "onnx_fp32/detector.onnx",
+          "size_bytes": 21846551,
+          "size_mb": 20.83,
+          "sha256": "87594b22eb850e01f437b3198502d56986e0dc13941356ec2168ab866238c6e7"
+        },
+        "onnx_fp16": {
+          "path": "onnx_fp16/detector.onnx",
+          "size_bytes": 10980059,
+          "size_mb": 10.47,
+          "sha256": "8966aabbdcb4573023ae59f521266f5b88b8388a75a01a10718c7aef2dcd75e0"
+        },
+        "onnx_int8": {
+          "path": "onnx_int8/detector.onnx",
+          "size_bytes": 5744560,
+          "size_mb": 5.48,
+          "sha256": "8a630ba6b5b29edab998361e095096fa8b80e62a5019fa0121ad8e40fe19be8d"
+        }
+      }
+    },
+    "rec_cj": {
+      "description": "Chinese (Simplified/Traditional) + Japanese + English/ASCII 21,677-class recognizer",
+      "core_mobile": true,
+      "kind": "espresso_seq",
+      "vocab": "vocab_cj",
+      "input_names": [
+        "img_input"
+      ],
+      "output_names": [
+        "probs"
+      ],
+      "verification": {
+        "fp32_vs_pytorch_max_abs_diff": 1.8e-05,
+        "fp16_vs_fp32_max_abs_diff": 0.07269,
+        "int8_vs_fp32_cosine_similarity": 0.988856
+      },
+      "tiers": {
+        "onnx_fp32": {
+          "path": "onnx_fp32/rec_cj.onnx",
+          "size_bytes": 18462707,
+          "size_mb": 17.61,
+          "sha256": "a03e3b800fdbe60b0a5d0af23b5bb6d9ddc8aacb49804ed28398d9539f2f097b"
+        },
+        "onnx_fp16": {
+          "path": "onnx_fp16/rec_cj.onnx",
+          "size_bytes": 9244347,
+          "size_mb": 8.82,
+          "sha256": "685c0dde131c1195504de5f8eff40cc4b4582293fb03b402c16e894ecc43c047"
+        },
+        "onnx_int8": {
+          "path": "onnx_int8/rec_cj.onnx",
+          "size_bytes": 4855779,
+          "size_mb": 4.63,
+          "sha256": "a5c5dddcce099ba7f348cd06e46af52240848b2669ec0d3c3b15e4ca4df256b3"
+        }
+      }
+    },
+    "rec_latin": {
+      "description": "High-precision English + European Latin + Cyrillic 439-class AFT-Transformer recognizer",
+      "core_mobile": true,
+      "kind": "mil_seq",
+      "vocab": "vocab_latin",
+      "input_names": [
+        "img_input"
+      ],
+      "output_names": [
+        "probs"
+      ],
+      "verification": {
+        "fp32_vs_pytorch_max_abs_diff": 1e-06,
+        "fp16_vs_fp32_max_abs_diff": 0.007855,
+        "int8_vs_fp32_cosine_similarity": 0.999255
+      },
+      "tiers": {
+        "onnx_fp32": {
+          "path": "onnx_fp32/rec_latin.onnx",
+          "size_bytes": 8842697,
+          "size_mb": 8.43,
+          "sha256": "86decdd1f0e0f397f5305dda937be69a1f443e7864a7f1c7be6f9f132c9d85a6"
+        },
+        "onnx_fp16": {
+          "path": "onnx_fp16/rec_latin.onnx",
+          "size_bytes": 4472567,
+          "size_mb": 4.27,
+          "sha256": "84c5576cf01e9437a6e620fd3f55ac447bc42405a5c76d1cb41c107c485589b6"
+        },
+        "onnx_int8": {
+          "path": "onnx_int8/rec_latin.onnx",
+          "size_bytes": 3398337,
+          "size_mb": 3.24,
+          "sha256": "b0a2322898aa46d047eefdd30c341cc4aa271e7b33f0817f844c6089b8acb6be"
+        }
+      }
+    },
+    "orientation": {
+      "description": "180-degree upside-down text line orientation classifier",
+      "core_mobile": true,
+      "kind": "mil_seq",
+      "vocab": "vocab_orientation",
+      "input_names": [
+        "img_input"
+      ],
+      "output_names": [
+        "probs"
+      ],
+      "verification": {
+        "fp32_vs_pytorch_max_abs_diff": 2e-06,
+        "fp16_vs_fp32_max_abs_diff": 0.008834,
+        "int8_vs_fp32_cosine_similarity": 0.970488
+      },
+      "tiers": {
+        "onnx_fp32": {
+          "path": "onnx_fp32/orientation.onnx",
+          "size_bytes": 8633714,
+          "size_mb": 8.23,
+          "sha256": "793bfe2b8b53995a98c50144d1f639b0d33cf4298349a1ffe54382302d5c7afd"
+        },
+        "onnx_fp16": {
+          "path": "onnx_fp16/orientation.onnx",
+          "size_bytes": 4368067,
+          "size_mb": 4.17,
+          "sha256": "05b89ea03c924868166ec5a8e0a8e1971fe1679a99e72352bf4779873bc31b14"
+        },
+        "onnx_int8": {
+          "path": "onnx_int8/orientation.onnx",
+          "size_bytes": 3342850,
+          "size_mb": 3.19,
+          "sha256": "8f37fa48da30c91566e2750f721f626fbcfa73cd7e6c3f0489ec655717cae470"
+        }
+      }
+    },
+    "rec_korean": {
+      "description": "Korean + ASCII 11,435-class CRNN recognizer",
+      "core_mobile": false,
+      "kind": "espresso_seq",
+      "vocab": "vocab_korean",
+      "input_names": [
+        "img_input"
+      ],
+      "output_names": [
+        "probs"
+      ],
+      "verification": {
+        "fp32_vs_pytorch_max_abs_diff": 2e-06,
+        "fp16_vs_fp32_max_abs_diff": 0.00373,
+        "int8_vs_fp32_cosine_similarity": 0.998911
+      },
+      "tiers": {
+        "onnx_fp32": {
+          "path": "onnx_fp32/rec_korean.onnx",
+          "size_bytes": 10201478,
+          "size_mb": 9.73,
+          "sha256": "adbd9b5973d161e58cc36f4c311cd4d8ad608bff0e5f3fd47c55a39c2fa39def"
+        },
+        "onnx_fp16": {
+          "path": "onnx_fp16/rec_korean.onnx",
+          "size_bytes": 5113727,
+          "size_mb": 4.88,
+          "sha256": "9ba0e69e0fe9413fe1c98ce2fa3a9d410e5ba70345eb46c6a7d1a3fe6f593da1"
+        },
+        "onnx_int8": {
+          "path": "onnx_int8/rec_korean.onnx",
+          "size_bytes": 2707463,
+          "size_mb": 2.58,
+          "sha256": "42f40b9375ef2418e9f8b118a67066939eb60a5b638b0fd3dd2d01328a7cad52"
+        }
+      }
+    },
+    "rec_arabic": {
+      "description": "Arabic 240-class AFT-Transformer recognizer",
+      "core_mobile": false,
+      "kind": "mil_seq",
+      "vocab": "vocab_arabic",
+      "input_names": [
+        "img_input"
+      ],
+      "output_names": [
+        "probs"
+      ],
+      "verification": {
+        "fp32_vs_pytorch_max_abs_diff": 4e-06,
+        "fp16_vs_fp32_max_abs_diff": 0.007906,
+        "int8_vs_fp32_cosine_similarity": 0.99548
+      },
+      "tiers": {
+        "onnx_fp32": {
+          "path": "onnx_fp32/rec_arabic.onnx",
+          "size_bytes": 8739944,
+          "size_mb": 8.34,
+          "sha256": "94ef1e21e9790d62214844e72b717d537cf1f6bfa97a20d826ce2ee7d5401353"
+        },
+        "onnx_fp16": {
+          "path": "onnx_fp16/rec_arabic.onnx",
+          "size_bytes": 4421124,
+          "size_mb": 4.22,
+          "sha256": "a593f8d017888ee2d92e9f239d027ba06ca6d37e5d6d58c976b7aa1bbc00c21c"
+        },
+        "onnx_int8": {
+          "path": "onnx_int8/rec_arabic.onnx",
+          "size_bytes": 3370748,
+          "size_mb": 3.21,
+          "sha256": "0e21a989286fbb74d2a0d918bee2975e1fa212c548beac80f1d0f65c50531a21"
+        }
+      }
+    },
+    "rec_devanagari": {
+      "description": "Devanagari 264-class AFT-Transformer recognizer",
+      "core_mobile": false,
+      "kind": "mil_seq",
+      "vocab": "vocab_devanagari",
+      "input_names": [
+        "img_input"
+      ],
+      "output_names": [
+        "probs"
+      ],
+      "verification": {
+        "fp32_vs_pytorch_max_abs_diff": 1e-05,
+        "fp16_vs_fp32_max_abs_diff": 0.003963,
+        "int8_vs_fp32_cosine_similarity": 0.997056
+      },
+      "tiers": {
+        "onnx_fp32": {
+          "path": "onnx_fp32/rec_devanagari.onnx",
+          "size_bytes": 8752397,
+          "size_mb": 8.35,
+          "sha256": "ae461e0ce637af205cad2d9591e150170240320ada956c16a807786e5fa8021a"
+        },
+        "onnx_fp16": {
+          "path": "onnx_fp16/rec_devanagari.onnx",
+          "size_bytes": 4427417,
+          "size_mb": 4.22,
+          "sha256": "72f6ad72497b6adca1bde9ad910767a5a8d8dd1ae0c6584a7587632818edb609"
+        },
+        "onnx_int8": {
+          "path": "onnx_int8/rec_devanagari.onnx",
+          "size_bytes": 3374329,
+          "size_mb": 3.22,
+          "sha256": "034b45c0f316cdabfddb56e3377552d6dc4ec8a3e9638ebae8ca876feb0a311d"
+        }
+      }
+    },
+    "rec_thai": {
+      "description": "Thai 227-class CRNN recognizer",
+      "core_mobile": false,
+      "kind": "espresso_seq",
+      "vocab": "vocab_thai",
+      "input_names": [
+        "img_input"
+      ],
+      "output_names": [
+        "probs"
+      ],
+      "verification": {
+        "fp32_vs_pytorch_max_abs_diff": 4e-06,
+        "fp16_vs_fp32_max_abs_diff": 0.003864,
+        "int8_vs_fp32_cosine_similarity": 0.958741
+      },
+      "tiers": {
+        "onnx_fp32": {
+          "path": "onnx_fp32/rec_thai.onnx",
+          "size_bytes": 4418146,
+          "size_mb": 4.21,
+          "sha256": "51c2888e7531c8183756b948582c8be6aa7600e773bbd90f9dcde15bf61b1fcc"
+        },
+        "onnx_fp16": {
+          "path": "onnx_fp16/rec_thai.onnx",
+          "size_bytes": 2222059,
+          "size_mb": 2.12,
+          "sha256": "bb7ef90ae884d17009ffa58d461cc4bdfe7098828bcd8f9f16420f9786bdfa27"
+        },
+        "onnx_int8": {
+          "path": "onnx_int8/rec_thai.onnx",
+          "size_bytes": 1165041,
+          "size_mb": 1.11,
+          "sha256": "22acf34fdc004fc03c360451763d8b0b7c23ed7aca6f09f4e01bc9725c085d31"
+        }
+      }
+    }
+  },
+  "vocabs": {
+    "vocab_cj": {
+      "name": "vocab_cj",
+      "num_classes": 21677,
+      "blank_index": 21676,
+      "json_file": "vocabs/vocab_cj.json",
+      "txt_file": "vocabs/vocab_cj.txt"
+    },
+    "vocab_latin": {
+      "name": "vocab_latin",
+      "num_classes": 439,
+      "blank_index": 438,
+      "json_file": "vocabs/vocab_latin.json",
+      "txt_file": "vocabs/vocab_latin.txt"
+    },
+    "vocab_orientation": {
+      "name": "vocab_orientation",
+      "num_classes": 34,
+      "blank_index": 33,
+      "json_file": "vocabs/vocab_orientation.json",
+      "txt_file": "vocabs/vocab_orientation.txt"
+    },
+    "vocab_korean": {
+      "name": "vocab_korean",
+      "num_classes": 11435,
+      "blank_index": 11434,
+      "json_file": "vocabs/vocab_korean.json",
+      "txt_file": "vocabs/vocab_korean.txt"
+    },
+    "vocab_arabic": {
+      "name": "vocab_arabic",
+      "num_classes": 240,
+      "blank_index": 239,
+      "json_file": "vocabs/vocab_arabic.json",
+      "txt_file": "vocabs/vocab_arabic.txt"
+    },
+    "vocab_devanagari": {
+      "name": "vocab_devanagari",
+      "num_classes": 264,
+      "blank_index": 263,
+      "json_file": "vocabs/vocab_devanagari.json",
+      "txt_file": "vocabs/vocab_devanagari.txt"
+    },
+    "vocab_thai": {
+      "name": "vocab_thai",
+      "num_classes": 227,
+      "blank_index": 226,
+      "json_file": "vocabs/vocab_thai.json",
+      "txt_file": "vocabs/vocab_thai.txt"
+    }
+  }
+}

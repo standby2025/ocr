@@ -1,0 +1,350 @@
+{
+  "coreml_oracle_parity": {
+    "latin_onnx_fp16_vs_apple_coreml_argmax_agreement": 1.0,
+    "latin_onnx_fp16_vs_apple_coreml_cosine_similarity": 0.999982,
+    "cj_onnx_fp16_vs_apple_espresso_token_agreement": 1.0
+  },
+  "summary": {
+    "num_scenarios": 8,
+    "fp32_mean_char_accuracy": 0.9937,
+    "fp16_mean_char_accuracy": 0.9937,
+    "int8_mean_char_accuracy": 0.99461,
+    "fp16_vs_fp32_agreement": 1.0,
+    "fp16_mean_latency_ms": 220.36,
+    "int8_mean_latency_ms": 152.72
+  },
+  "scenarios": [
+    {
+      "id": "01_macos_ui_mixed",
+      "gt_lines": [
+        "系统设置 - 离线视觉模型同步",
+        "模型路径: /Models/onnx_fp16/rec_cj.onnx",
+        "当前版本: v3.0.1 (Build 26A428) 硬件加速已就绪",
+        "API Endpoint: https://api.local.device:8443/v1/ocr",
+        "提示：断网环境下依然保持毫秒级中英混排识别能力。"
+      ],
+      "mobile_onnx_fp32": {
+        "char_accuracy": 0.98,
+        "latency_ms": 227.84,
+        "lines": [
+          "系统设置-离线视觉模型同步",
+          "模型路径：/Models/onnx_fp 16/rec_cj.onnx",
+          "当前版本：V3.0.1 (Build 26A428) 硬件加速已就绪",
+          "АPІ Endpoint: https://api.local.device:8443/v1/ocr",
+          "提示：断网环境下依然保持毫秒级中英混排识别能力。"
+        ]
+      },
+      "mobile_onnx_fp16": {
+        "char_accuracy": 0.98,
+        "agreement_with_fp32": 1.0,
+        "latency_ms": 217.61,
+        "lines": [
+          "系统设置-离线视觉模型同步",
+          "模型路径：/Models/onnx_fp 16/rec_cj.onnx",
+          "当前版本：V3.0.1 (Build 26A428) 硬件加速已就绪",
+          "АPІ Endpoint: https://api.local.device:8443/v1/ocr",
+          "提示：断网环境下依然保持毫秒级中英混排识别能力。"
+        ]
+      },
+      "mobile_onnx_int8": {
+        "char_accuracy": 0.99333,
+        "latency_ms": 129.31,
+        "lines": [
+          "系统设置-离线视觉模型同步",
+          "模型路径：/Models/onnx_fp16/rec_cj.onnx",
+          "当前版本：v3.0.1 (Build 26A428) 硬件加速已就绪",
+          "APІ Endpoint: https://api.local.device:8443/v1/ocr",
+          "提示：断网环境下依然保持毫秒级中英混排识别能力。"
+        ]
+      }
+    },
+    {
+      "id": "02_dark_mode_code",
+      "gt_lines": [
+        "$ ./gradlew :app:assembleRelease --no-daemon",
+        "import ai.onnxruntime.OrtEnvironment;",
+        "val session = env.createSession(\"rec_cj.onnx\", opts)",
+        "// 推理耗时: 24.8ms | 内存占用: 31.2MB",
+        "assert(result.confidence >= 0.95f)"
+      ],
+      "mobile_onnx_fp32": {
+        "char_accuracy": 0.99451,
+        "latency_ms": 206.21,
+        "lines": [
+          "$ ./gradlew :app:assembleRelease --no-daemon",
+          "import ai.onnxruntime.OrtEnvironment;",
+          "val session = env.createsession(\"rec_cj.onnx\", opts)",
+          "//推理耗时：24.8ms｜内存占用：31.2MB",
+          "assert(result.confidence >= 0.95f)"
+        ]
+      },
+      "mobile_onnx_fp16": {
+        "char_accuracy": 0.99451,
+        "agreement_with_fp32": 1.0,
+        "latency_ms": 198.86,
+        "lines": [
+          "$ ./gradlew :app:assembleRelease --no-daemon",
+          "import ai.onnxruntime.OrtEnvironment;",
+          "val session = env.createsession(\"rec_cj.onnx\", opts)",
+          "//推理耗时：24.8ms｜内存占用：31.2MB",
+          "assert(result.confidence >= 0.95f)"
+        ]
+      },
+      "mobile_onnx_int8": {
+        "char_accuracy": 1.0,
+        "latency_ms": 112.91,
+        "lines": [
+          "$./gradlew :app:assembleRelease --no-daemon",
+          "import ai.onnxruntime.OrtEnvironment;",
+          "val session = env.createSession(\"rec_cj.onnx\", opts)",
+          "//推理耗时：24.8ms｜内存占用：31.2MB",
+          "assert(result.confidence >= 0.95f)"
+        ]
+      }
+    },
+    {
+      "id": "03_receipt_invoice",
+      "gt_lines": [
+        "电子普通发票 (测试样例)",
+        "发票代码: 044032600110",
+        "交易日期: 2026-12-05 01:30:00",
+        "商品名称: Apple Neural Engine 移动端开发套件",
+        "价税合计: ¥2,499.00 (税率 6%)"
+      ],
+      "mobile_onnx_fp32": {
+        "char_accuracy": 1.0,
+        "latency_ms": 183.73,
+        "lines": [
+          "电子普通发票（测试样例）",
+          "发票代码：044032600110",
+          "交易日期：2026-12-0501:30:00",
+          "商品名称：Apple Neural Engine 移动端开发套件",
+          "价税合计：¥2,499.00（税率6%）"
+        ]
+      },
+      "mobile_onnx_fp16": {
+        "char_accuracy": 1.0,
+        "agreement_with_fp32": 1.0,
+        "latency_ms": 174.36,
+        "lines": [
+          "电子普通发票（测试样例）",
+          "发票代码：044032600110",
+          "交易日期：2026-12-0501:30:00",
+          "商品名称：Apple Neural Engine 移动端开发套件",
+          "价税合计：¥2,499.00（税率6%）"
+        ]
+      },
+      "mobile_onnx_int8": {
+        "char_accuracy": 1.0,
+        "latency_ms": 103.74,
+        "lines": [
+          "电子普通发票（测试样例）",
+          "发票代码：044032600110",
+          "交易日期：2026-12-0501:30:00",
+          "商品名称：Apple Neural Engine 移动端开发套件",
+          "价税合计：¥2,499.00（税率6%）"
+        ]
+      }
+    },
+    {
+      "id": "04_multilingual_cjk_kr",
+      "gt_lines": [
+        "简体中文：本地光学字符识别支持超两万汉字词表。",
+        "繁體中文：無需網路連線即可高速辨識螢幕截圖內容。",
+        "日本語：ひらがな・カタカナ・漢字を高精度に認識します。",
+        "한국어: 모바일 기기에서 빠르고 정확한 텍스트 인식을 지원합니다.",
+        "English: Cross-platform mobile inference with ONNX Runtime."
+      ],
+      "mobile_onnx_fp32": {
+        "char_accuracy": 0.98718,
+        "latency_ms": 272.05,
+        "lines": [
+          "简体中文：本地光学字符识别支持超两万汉字词表。",
+          "繁體中文：無需網路連線即可高速辨識螢幕截圖內容。",
+          "日本語：ひらがなロカタカナロ漢字を高精度に認識します。",
+          "한국어: 모바일 기기에서 빠르고 정확한 텍스트 인식을 지원합니다.",
+          "English: Cross-platform mobile inference with ONNX Runtime."
+        ]
+      },
+      "mobile_onnx_fp16": {
+        "char_accuracy": 0.98718,
+        "agreement_with_fp32": 1.0,
+        "latency_ms": 266.74,
+        "lines": [
+          "简体中文：本地光学字符识别支持超两万汉字词表。",
+          "繁體中文：無需網路連線即可高速辨識螢幕截圖內容。",
+          "日本語：ひらがなロカタカナロ漢字を高精度に認識します。",
+          "한국어: 모바일 기기에서 빠르고 정확한 텍스트 인식을 지원합니다.",
+          "English: Cross-platform mobile inference with ONNX Runtime."
+        ]
+      },
+      "mobile_onnx_int8": {
+        "char_accuracy": 0.98718,
+        "latency_ms": 189.91,
+        "lines": [
+          "简体中文：本地光学字符识别支持超两万汉字词表。",
+          "繁體中文：無需網路連線即可高速辨識螢幕截圖內容。",
+          "日本語：ひらがなロカタカナロ漢字を高精度に認識します。",
+          "한국어: 모바일 기기에서 빠르고 정확한 텍스트 인식을 지원합니다.",
+          "English: Cross-platform mobile inference with ONNX Runtime."
+        ]
+      }
+    },
+    {
+      "id": "05_tiny_dense_font",
+      "gt_lines": [
+        "1. 微小字号密集文本测试：字高仅 13px 的屏幕聊天记录与文档摘要。",
+        "2. Batch dynamic width bucketing reduces padding overhead by 62%.",
+        "3. 支持标点符号：2026年12月5日，星期六 (100% Local Offline)！",
+        "4. Memory footprint: Detector 5.7MB + CJ Recognizer 4.8MB = 10.5MB."
+      ],
+      "mobile_onnx_fp32": {
+        "char_accuracy": 1.0,
+        "latency_ms": 184.75,
+        "lines": [
+          "1. 微小字号密集文本测试：字高仅13px的屏幕聊天记录与文档摘要。",
+          "2. Batch dynamic width bucketing reduces padding overhead by 62%.",
+          "3. 支持标点符号：2026年12月5日，星期六（100% Local Offline）!",
+          "4. Memory footprint: Detector 5.7MB + CJ Recognizer 4.8MB = 10.5MB."
+        ]
+      },
+      "mobile_onnx_fp16": {
+        "char_accuracy": 1.0,
+        "agreement_with_fp32": 1.0,
+        "latency_ms": 197.45,
+        "lines": [
+          "1. 微小字号密集文本测试：字高仅13px的屏幕聊天记录与文档摘要。",
+          "2. Batch dynamic width bucketing reduces padding overhead by 62%.",
+          "3. 支持标点符号：2026年12月5日，星期六（100% Local Offline）!",
+          "4. Memory footprint: Detector 5.7MB + CJ Recognizer 4.8MB = 10.5MB."
+        ]
+      },
+      "mobile_onnx_int8": {
+        "char_accuracy": 1.0,
+        "latency_ms": 101.76,
+        "lines": [
+          "1.微小字号密集文本测试：字高仅13px的屏幕聊天记录与文档摘要。",
+          "2. Batch dynamic width bucketing reduces padding overhead by 62%.",
+          "3. 支持标点符号：2026年12月5日，星期六（100% Local Offline）!",
+          "4. Memory footprint: Detector 5.7MB + CJ Recognizer 4.8MB = 10.5MB."
+        ]
+      }
+    },
+    {
+      "id": "06_low_contrast_ui",
+      "gt_lines": [
+        "灰色次要说明文字 Secondary Muted Hint 98.4%",
+        "Disabled Button State 禁用按钮状态 #A8ACB5",
+        "Watermark Preview 浅色低对比度预览文本 2026"
+      ],
+      "mobile_onnx_fp32": {
+        "char_accuracy": 1.0,
+        "latency_ms": 130.47,
+        "lines": [
+          "灰色次要说明文字 Secondary Muted Hint 98.4%",
+          "Disabled Button State 禁用按钮状态 #A8ACB5",
+          "Watermark Preview 浅色低对比度预览文本2026"
+        ]
+      },
+      "mobile_onnx_fp16": {
+        "char_accuracy": 1.0,
+        "agreement_with_fp32": 1.0,
+        "latency_ms": 131.66,
+        "lines": [
+          "灰色次要说明文字 Secondary Muted Hint 98.4%",
+          "Disabled Button State 禁用按钮状态 #A8ACB5",
+          "Watermark Preview 浅色低对比度预览文本2026"
+        ]
+      },
+      "mobile_onnx_int8": {
+        "char_accuracy": 1.0,
+        "latency_ms": 81.86,
+        "lines": [
+          "灰色次要说明文字 Secondary Muted Hint 98.4%",
+          "Disabled Button State 禁用按钮状态 #A8ACB5",
+          "Watermark Preview 浅色低对比度预览文本2026"
+        ]
+      }
+    },
+    {
+      "id": "07_rotated_tilted",
+      "gt_lines": [
+        "倾斜排版角度校正测试 Tilted OCR 2026",
+        "Perspective Quad Rectification Works!"
+      ],
+      "mobile_onnx_fp32": {
+        "char_accuracy": 1.0,
+        "latency_ms": 135.18,
+        "lines": [
+          "倾斜排版角度校正测试 Tilted OCR 2026",
+          "Perspective Quad Rectification Works!"
+        ]
+      },
+      "mobile_onnx_fp16": {
+        "char_accuracy": 1.0,
+        "agreement_with_fp32": 1.0,
+        "latency_ms": 128.99,
+        "lines": [
+          "倾斜排版角度校正测试 Tilted OCR 2026",
+          "Perspective Quad Rectification Works!"
+        ]
+      },
+      "mobile_onnx_int8": {
+        "char_accuracy": 0.98246,
+        "latency_ms": 93.8,
+        "lines": [
+          "倾斜排版角度校正测试 Tited OCR 2026",
+          "Perspective Quad Rectification Works!"
+        ]
+      }
+    },
+    {
+      "id": "08_mobile_long_screen",
+      "gt_lines": [
+        "手机长截图分段检测测试 (720x2200)",
+        "第 1 屏：顶部导航栏通知消息 Notification 09:41",
+        "第 2 屏：聊天消息记录 - 今天下午发版 Android SDK",
+        "第 3 屏：支持超长滚动截屏重叠切片自动去重合并",
+        "第 4 屏：Order Total $128.50 | 配送至北京市海淀区",
+        "第 5 屏：底部页脚版权声明 Copyright 2026 Mobile OCR"
+      ],
+      "mobile_onnx_fp32": {
+        "char_accuracy": 0.98788,
+        "latency_ms": 517.2,
+        "lines": [
+          "手机长截图分段检测测试(720x2200】",
+          "第1屏：顶部导航栏通知消息 Notification 09:41",
+          "第2屏：聊天消息记录- 今天下午发版 Android SDK",
+          "第3屏：支持超长滚动截屏重叠切片自动去重合年",
+          "第4屏：Order Total $128.50 ｜配送至北京市海淀区",
+          "第5屏：底部页脚版权声明 Copyright 2026 Mobile OCR"
+        ]
+      },
+      "mobile_onnx_fp16": {
+        "char_accuracy": 0.98788,
+        "agreement_with_fp32": 1.0,
+        "latency_ms": 447.2,
+        "lines": [
+          "手机长截图分段检测测试(720x2200】",
+          "第1屏：顶部导航栏通知消息 Notification 09:41",
+          "第2屏：聊天消息记录- 今天下午发版 Android SDK",
+          "第3屏：支持超长滚动截屏重叠切片自动去重合年",
+          "第4屏：Order Total $128.50 ｜配送至北京市海淀区",
+          "第5屏：底部页脚版权声明 Copyright 2026 Mobile OCR"
+        ]
+      },
+      "mobile_onnx_int8": {
+        "char_accuracy": 0.99394,
+        "latency_ms": 408.51,
+        "lines": [
+          "手机长截图分段检测测试(720x2200】",
+          "第1屏：顶部导航栏通知消息 Notification 09:41",
+          "第2屏：聊天消息记录-今天下午发版 Android SDK",
+          "第3屏：支持超长滚动截屏重叠切片自动去重合并",
+          "第4屏：Order Total $128.50 ｜配送至北京市海淀区",
+          "第5屏：底部页脚版权声明 Copyright 2026 Mobile OCR"
+        ]
+      }
+    }
+  ]
+}

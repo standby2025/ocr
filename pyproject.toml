@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "apple-ocr-mobile"
+version = "1.0.0"
+description = "Extraction, ONNX conversion, and cross-platform mobile inference SDK for Apple Vision OCR models."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "pillow>=10.0",
+    "opencv-python-headless>=4.8",
+    "onnxruntime>=1.18",
+]
+
+[project.optional-dependencies]
+export = [
+    "torch>=2.2",
+    "onnx>=1.16",
+    "onnxscript>=0.1",
+    "coremltools>=8.0",
+]
+dev = [
+    "pytest>=8.0",
+]

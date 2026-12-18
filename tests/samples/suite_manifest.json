@@ -1,0 +1,85 @@
+[
+  {
+    "id": "01_macos_ui_mixed",
+    "image": "/Users/agent2/orca/projects/ocr/tests/samples/01_macos_ui_mixed.png",
+    "gt_lines": [
+      "系统设置 - 离线视觉模型同步",
+      "模型路径: /Models/onnx_fp16/rec_cj.onnx",
+      "当前版本: v3.0.1 (Build 26A428) 硬件加速已就绪",
+      "API Endpoint: https://api.local.device:8443/v1/ocr",
+      "提示：断网环境下依然保持毫秒级中英混排识别能力。"
+    ]
+  },
+  {
+    "id": "02_dark_mode_code",
+    "image": "/Users/agent2/orca/projects/ocr/tests/samples/02_dark_mode_code.png",
+    "gt_lines": [
+      "$ ./gradlew :app:assembleRelease --no-daemon",
+      "import ai.onnxruntime.OrtEnvironment;",
+      "val session = env.createSession(\"rec_cj.onnx\", opts)",
+      "// 推理耗时: 24.8ms | 内存占用: 31.2MB",
+      "assert(result.confidence >= 0.95f)"
+    ]
+  },
+  {
+    "id": "03_receipt_invoice",
+    "image": "/Users/agent2/orca/projects/ocr/tests/samples/03_receipt_invoice.png",
+    "gt_lines": [
+      "电子普通发票 (测试样例)",
+      "发票代码: 044032600110",
+      "交易日期: 2026-12-05 01:30:00",
+      "商品名称: Apple Neural Engine 移动端开发套件",
+      "价税合计: ¥2,499.00 (税率 6%)"
+    ]
+  },
+  {
+    "id": "04_multilingual_cjk_kr",
+    "image": "/Users/agent2/orca/projects/ocr/tests/samples/04_multilingual_cjk_kr.png",
+    "gt_lines": [
+      "简体中文：本地光学字符识别支持超两万汉字词表。",
+      "繁體中文：無需網路連線即可高速辨識螢幕截圖內容。",
+      "日本語：ひらがな・カタカナ・漢字を高精度に認識します。",
+      "한국어: 모바일 기기에서 빠르고 정확한 텍스트 인식을 지원합니다.",
+      "English: Cross-platform mobile inference with ONNX Runtime."
+    ]
+  },
+  {
+    "id": "05_tiny_dense_font",
+    "image": "/Users/agent2/orca/projects/ocr/tests/samples/05_tiny_dense_font.png",
+    "gt_lines": [
+      "1. 微小字号密集文本测试：字高仅 13px 的屏幕聊天记录与文档摘要。",
+      "2. Batch dynamic width bucketing reduces padding overhead by 62%.",
+      "3. 支持标点符号：2026年12月5日，星期六 (100% Local Offline)！",
+      "4. Memory footprint: Detector 5.7MB + CJ Recognizer 4.8MB = 10.5MB."
+    ]
+  },
+  {
+    "id": "06_low_contrast_ui",
+    "image": "/Users/agent2/orca/projects/ocr/tests/samples/06_low_contrast_ui.png",
+    "gt_lines": [
+      "灰色次要说明文字 Secondary Muted Hint 98.4%",
+      "Disabled Button State 禁用按钮状态 #A8ACB5",
+      "Watermark Preview 浅色低对比度预览文本 2026"
+    ]
+  },
+  {
+    "id": "07_rotated_tilted",
+    "image": "/Users/agent2/orca/projects/ocr/tests/samples/07_rotated_tilted.png",
+    "gt_lines": [
+      "倾斜排版角度校正测试 Tilted OCR 2026",
+      "Perspective Quad Rectification Works!"
+    ]
+  },
+  {
+    "id": "08_mobile_long_screen",
+    "image": "/Users/agent2/orca/projects/ocr/tests/samples/08_mobile_long_screen.png",
+    "gt_lines": [
+      "手机长截图分段检测测试 (720x2200)",
+      "第 1 屏：顶部导航栏通知消息 Notification 09:41",
+      "第 2 屏：聊天消息记录 - 今天下午发版 Android SDK",
+      "第 3 屏：支持超长滚动截屏重叠切片自动去重合并",
+      "第 4 屏：Order Total $128.50 | 配送至北京市海淀区",
+      "第 5 屏：底部页脚版权声明 Copyright 2026 Mobile OCR"
+    ]
+  }
+]
